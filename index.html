@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tariq E Shewy Academy - منصة التحدي والمعرفة</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2196f3;
+            --success-color: #27ae60;
+            --danger-color: #e74c3c;
+            --warning-color: #e28743;
+            --bg-color: #f0f4f8;
+            --purple-color: #9b59b6;
+            --pink-color: #e91e63;
+            --teal-color: #009688;
+            --orange-color: #ff9800;
+            --dark-blue: #2c3e50;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 750px;
+            background: white;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .academy-logo {
+            max-width: 150px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+        h1 { 
+            color: var(--primary-color); 
+            font-size: 2rem;
+            margin-top: 5px;
+            margin-bottom: 25px;
+        }
+        .score-box {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            background: #e8f5e9;
+            padding: 12px;
+            border-radius: 8px;
+            color: #2e7d32;
+            font-weight: bold;
+            display: none;
+        }
+        #welcome-area input {
+            width: 80%;
+            padding: 12px;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .start-game-btn {
+            background: var(--success-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        #menu-area, #iq-menu-area { display: none; }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .category-select-btn {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        .category-select-btn:hover {
+            background: #1976d2;
+            transform: translateY(-2px);
+        }
+        .main-iq-btn {
+            background: linear-gradient(135deg, #8e44ad, #c39bd3) !important;
+            grid-column: span 2;
+            font-size: 1.3rem;
+            animation: pulse 2s infinite;
+        }
+        .iq-submenu-btn {
+            color: white;
+            border: none;
+            padding: 20px;
+            font-size: 1.2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .iq-submenu-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); box-shadow: 0 0 18px rgba(142, 68, 173, 0.5); }
+            100% { transform: scale(1); }
+        }
+        #game-area, #hanoi-area, #memory-area, #pattern-area, #reaction-area { display: none; }
+        .card {
+            background: #fff;
+            border: 2px solid #3498db;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        .category-tag {
+            display: inline-block;
+            background: var(--warning-color);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .counter-tag {
+            display: inline-block;
+            background: #7f8c8d;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        #question-display {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            background: #f8f9fa;
+            border: 2px solid #ccc;
+            padding: 14px;
+            margin: 12px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.15rem;
+            transition: 0.3s;
+            text-align: right;
+            font-weight: 500;
+        }
+        .btn:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+        .next-btn {
+            background: var(--success-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            display: none;
+            margin: 20px auto 0;
+            font-weight: bold;
+        }
+        .home-btn {
+            background: #7f8c8d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* ستايلات الألعاب التفاعلية */
+        .hanoi-container { display: flex; justify-content: space-around; align-items: flex-end; background: var(--dark-blue); height: 280px; padding: 20px; border-radius: 10px; position: relative; margin-top: 20px; }
+        .tower { width: 140px; height: 240px; position: relative; display: flex; flex-direction: column-reverse; align-items: center; cursor: pointer; border-bottom: 8px solid #7f8c8d; border-radius: 4px; }
+        .tower::after { content: ''; position: absolute; bottom: 0; width: 12px; height: 230px; background: #bdc3c7; z-index: 1; border-radius: 5px; }
+        .disk { height: 24px; border-radius: 12px; position: relative; z-index: 2; margin-bottom: 2px; transition: bottom 0.2s; color: white; font-weight: bold; font-size: 0.85rem; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+        .disk-1 { width: 45px; background: #e74c3c; }
+        .disk-2 { width: 65px; background: #f1c40f; }
+        .disk-3 { width: 85px; background: #2ecc71; }
+        .disk-4 { width: 105px; background: #3498db; }
+        .disk-5 { width: 125px; background: #9b59b6; }
+        .selected-tower::after { background: #2196f3 !important; box-shadow: 0 0 15px #2196f3; }
+        #hanoi-msg { font-weight: bold; font-size: 1.2rem; margin-top: 15px; color: var(--dark-blue); }
+
+        .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 450px; margin: 20px auto; }
+        .memory-card { height: 90px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: transparent; font-size: 2rem; display: flex; justify-content: center; align-items: center; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.15); transition: transform 0.3s, background 0.3s; user-select: none; }
+        .memory-card.flipped { background: #fff; color: #333; border: 3px solid #764ba2; transform: rotateY(180deg); cursor: default; }
+        .memory-card.matched { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important; color: white !important; border: none; cursor: default; transform: scale(0.95); }
+
+        .pattern-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; max-width: 320px; margin: 20px auto; }
+        .pattern-tile { height: 120px; border-radius: 15px; cursor: pointer; opacity: 0.4; transition: opacity 0.2s, transform 0.1s; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+        .pattern-tile:active { transform: scale(0.95); }
+        .tile-blue { background-color: #2980b9; }
+        .tile-red { background-color: #c0392b; }
+        .tile-green { background-color: #27ae60; }
+        .tile-yellow { background-color: #f1c40f; }
+        .tile-active { opacity: 1 !important; box-shadow: 0 0 25px rgba(255,255,255,1); transform: scale(1.02); }
+
+        .reaction-box { width: 100%; max-width: 500px; height: 200px; margin: 20px auto; border-radius: 15px; background-color: #2980b9; color: white; display: flex; justify-content: center; align-items: center; font-size: 1.6rem; font-weight: bold; cursor: pointer; user-select: none; box-shadow: 0 6px 12px rgba(0,0,0,0.15); transition: background-color 0.1s; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img src="logo.png" alt="Tariq E Shewy Academy Logo" class="academy-logo" onerror="this.style.display='none'">
+    <h1>Tariq E Shewy Academy</h1>
+    
+    <div class="score-box" id="score-box">اللاعب: <span id="player-name-display"></span> | النقاط: <span id="score">0</span></div>
+
+    <div id="welcome-area">
+        <h3>مرحباً بك في أرض التحدي المعرفي 🚀</h3>
+        <p>برجاء كتابة اسم الطالب لبدء اللعبة:</p>
+        <input type="text" id="player-name-input" placeholder="اكتب اسمك هنا...">
+        <br>
+        <button class="start-game-btn" onclick="registerPlayer()">دخول المنصة 🌟</button>
+    </div>
+
+    <div id="menu-area">
+        <h3>اختر القسم لبدء التحدي:</h3>
+        <div class="menu-grid">
+            <button class="category-select-btn" onclick="startCategory('programming', 'برمجة 💻')">برمجة 💻</button>
+            <button class="category-select-btn" onclick="startCategory('graphic', 'جرافيك ديزاين 🎨')">جرافيك ديزاين 🎨</button>
+            <button class="category-select-btn" style="background-color: #4caf50;" onclick="startCategory('english_beginner', 'لغة إنجليزية (مبتدئ وتريكات) 🇬🇧')">لغة إنجليزية (مبتدئ وتريكات) 🇬🇧</button>
+            <button class="category-select-btn" onclick="startCategory('english', 'لغة إنجليزية (احترافي) 🚀')">لغة إنجليزية (احترافي) 🚀</button>
+            
+            <button class="category-select-btn" style="background-color: #ff9800;" onclick="startCategory('german_beginner', 'لغة ألمانية (مبتدئ وتريكات) 🇩🇪')">لغة ألمانية (مبتدئ وتريكات) 🇩🇪</button>
+            <button class="category-select-btn" onclick="startCategory('german', 'لغة ألمانية (احترافي) 🚀')">لغة ألمانية (احترافي) 🚀</button>
+            
+            <button class="category-select-btn" onclick="startCategory('quran', 'قرآن كريم 📖')">قرآن كريم 📖</button>
+            <button class="category-select-btn" onclick="startCategory('ucmas', 'يوسي ماث (UCMAS) 🧮')">يوسي ماث 🧮</button>
+            <button class="category-select-btn" onclick="startCategory('ict', 'ICT & ICDL 🖥️')">ICT & ICDL 🖥️</button>
+            
+            <button class="category-select-btn main-iq-btn" onclick="openIqMenu()">🧠 قسم اختبارات الذكاء والتحدي 🧠</button>
+        </div>
+    </div>
+
+    <div id="iq-menu-area">
+        <div class="card" style="border-color: var(--purple-color);">
+            <span class="category-tag" style="background: var(--purple-color);">صالة الألعاب الذهنية</span>
+            <h3>مرحباً بك في قسم اختبارات الذكاء 🚀</h3>
+            <p>اختر اللعبة التفاعلية التي تود تحدي عقلك بها:</p>
+            <div class="menu-grid">
+                <button class="iq-submenu-btn" style="background: var(--purple-color);" onclick="startHanoiGame()">🗼 برج هانوي</button>
+                <button class="iq-submenu-btn" style="background: var(--pink-color);" onclick="startMemoryGame()">🧩 تطابق الذاكرة</button>
+                <button class="iq-submenu-btn" style="background: var(--teal-color);" onclick="startPatternGame()">🔁 تتبع النمط</button>
+                <button class="iq-submenu-btn" style="background: var(--orange-color);" onclick="startReactionGame()">⚡ سرعة الرد</button>
+            </div>
+        </div>
+        <button class="home-btn" onclick="goHome()">العودة للقائمة الرئيسية 🏠</button>
+    </div>
+
+    <div id="game-area">
+        <div class="card" id="card-body">
+            <span class="category-tag" id="category-display">المجال</span>
+            <span class="counter-tag" id="counter-display">1 / 50</span>
+            <h3 id="question-display">السؤال هنا؟</h3>
+            <div id="options-container"></div>
+            <button class="next-btn" id="next-button" onclick="nextQuestion()">السؤال التالي ➡️</button>
+        </div>
+        <button class="home-btn" onclick="goHome()">العودة للقائمة الرئيسية 🏠</button>
+    </div>
+
+    <div id="hanoi-area">
+        <div class="card">
+            <span class="category-tag" style="background:var(--purple-color);">اختبار ذكاء: برج هانوي</span>
+            <h3>لعبة أبراج هانوي (Tower of Hanoi)</h3>
+            <p>انقل الأقراص الـ 5 من العمود الأيمن إلى الأيسر دون وضع قرص كبير فوق صغير.</p>
+            <p>عدد الحركات: <span id="move-count">0</span></p>
+            <div class="hanoi-container" dir="ltr">
+                <div class="tower" id="tower3" onclick="selectTower(3)"></div>
+                <div class="tower" id="tower2" onclick="selectTower(2)"></div>
+                <div class="tower" id="tower1" onclick="selectTower(1)"></div>
+            </div>
+            <div id="hanoi-msg">اضغط على عمود للبدء...</div>
+            <button class="start-game-btn" onclick="initHanoi()" style="margin-top:15px; background:#e67e22;">إعادة تعيين 🔄</button>
+        </div>
+        <button class="home-btn" onclick="backToIqMenu()">العودة لقسم اختبارات الذكاء 🧠</button>
+    </div>
+
+    <div id="memory-area">
+        <div class="card">
+            <span class="category-tag" style="background:var(--pink-color);">اختبار ذكاء: قوة الذاكرة</span>
+            <h3>لعبة تطابق الأشكال والرموز 🧩</h3>
+            <p>المحاولات: <span id="memory-flips">0</span></p>
+            <div class="memory-grid" id="memory-grid"></div>
+            <button class="start-game-btn" onclick="initMemoryGame()" style="margin-top:15px; background:#e67e22;">إعادة بدء اللعبة 🔄</button>
+        </div>
+        <button class="home-btn" onclick="backToIqMenu()">العودة لقسم اختبارات الذكاء 🧠</button>
+    </div>
+
+    <div id="pattern-area">
+        <div class="card">
+            <span class="category-tag" style="background:var(--teal-color);">اختبار ذكاء: التركيز والسرعة</span>
+            <h3>لعبة تتبع النمط الذكي 🔁</h3>
+            <p>المستوى الحالي: <span id="pattern-level">1</span></p>
+            <div class="pattern-grid">
+                <div class="pattern-tile tile-blue" id="tile-0" onclick="handleTileClick(0)"></div>
+                <div class="pattern-tile tile-red" id="tile-1" onclick="handleTileClick(1)"></div>
+                <div class="pattern-tile tile-green" id="tile-2" onclick="handleTileClick(2)"></div>
+                <div class="pattern-tile tile-yellow" id="tile-3" onclick="handleTileClick(3)"></div>
+            </div>
+            <button class="start-game-btn" id="start-pattern-btn" onclick="startPatternSequence()">ابدأ عرض النمط 🎬</button>
+        </div>
+        <button class="home-btn" onclick="backToIqMenu()">العودة لقسم اختبارات الذكاء 🧠</button>
+    </div>
+
+    <div id="reaction-area">
+        <div class="card">
+            <span class="category-tag" style="background:var(--orange-color);">اختبار ذكاء: سرعة الإدراك</span>
+            <h3>تحدي البرق وسرعة الاستجابة ⚡</h3>
+            <p>انتظر حتى يتحول المربع للون الأخضر ثم اضغط بأسرع ما يمكن!</p>
+            <div class="reaction-box" id="reaction-clicker" onclick="handleReactionClick()">اضغط هنا للبدء 🎯</div>
+            <p id="reaction-result" style="font-weight:bold;"></p>
+        </div>
+        <button class="home-btn" onclick="backToIqMenu()">العودة لقسم اختبارات الذكاء 🧠</button>
+    </div>
+</div>
+
+<script>
+    // بنك الأسئلة المحدث بالكامل والمصحح لغوياً وتقنياً
+    const questionsBank = {
+        programming: [
+            { question: "ما معنى الاختصار HTML؟", options: ["Hyper Text Markup Language", "High Tech Multi Language", "Hyper Tabular Mode Links", "لا شيء مما سبق"], answer: 0 },
+            { question: "أي اللغات التالية تستخدم لبناء وتطوير الذكاء الاصطناعي بشكل واسع؟", options: ["CSS", "Python", "HTML", "PHP"], answer: 1 },
+            { question: "ما وظيفة الدالة الـ Recursive (التكرارية)؟", options: ["تكرار الكود للأبد دون توقف", "دالة تستدعي نفسها لحل مشكلة أصغر", "حذف البيانات من الذاكرة", "توصيل قاعدة البيانات"], answer: 1 },
+            { question: "ما هي لغة البرمجة التي تُستخدم بشكل أساسي لتصميم صفحات الويب التفاعلية؟", options: ["C++", "Java", "JavaScript", "Python"], answer: 2 },
+            { question: "أي الرموز التالية يُمثل المقارنة (هل يساوي بقيمة ونوع البيانات المتطابق) في لغة جافا سكريبت؟", options: ["=", "==", "===", "إما 2 أو 3 حسب اللغة"], answer: 2 },
+            { question: "ما هي البيئة الشهيرة لتشغيل لغة جافا سكريبت على السيرفر؟", options: ["Node.js", "React", "Angular", "Vue"], answer: 0 },
+            { question: "ما الذي تعنيه الكلمة المفتاحية 'const' في جافا سكريبت؟", options: ["متغير قيمته ثابتة ولا يمكن تعديل إعادة تعيينها", "متغير يمكن تغييره بأي وقت", "دالة برمجية", "مصفوفة بيانات"], answer: 0 },
+            { question: "أي مما يلي لا يُعد من أنواع البيانات الأساسية (Data Types)؟", options: ["String", "Number", "Loop", "Boolean"], answer: 2 },
+            { question: "في البرمجة، ماذا تعني كلمة CSS؟", options: ["Cascading Style Sheets", "Computer Style Sheet", "Creative Styling System", "لا شيء مما سبق"], answer: 0 },
+            { question: "ما هي أول لغة برمجة عالية المستوى تم تطويرها؟", options: ["COBOL", "Fortran", "C", "Ada"], answer: 1 },
+            { question: "ما هي الكلمة المستخدمة لإنشاء حلقة تكرارية محددة بعدد مرات معين؟", options: ["while", "if", "for", "switch"], answer: 2 },
+            { question: "ما النتيجة البرمجية للتعبير (5 % 2) في البرمجة (باقي القسمة)؟", options: ["2.5", "1", "2", "0"], answer: 1 },
+            { question: "ما هو الـ Framework الشهير المطور من قبل فيسبوك لبناء واجهات المستخدم؟", options: ["Vue", "Angular", "React", "Laravel"], answer: 2 },
+            { question: "أي من هذه اللغات تُعتبر لغة منخفضة المستوى (Low-level language)؟", options: ["Assembly", "Python", "PHP", "Java"], answer: 0 },
+            { question: "ماذا يعني الاختصار SQL؟", options: ["Structured Query Language", "Simple Queue List", "System Query Logic", "لا شيء مما سبق"], answer: 0 },
+            { question: "في جافا سكريبت، كيف نكتب تعليقاً من سطر واحد؟", options: ["# تعليق", "// تعليق", "/* تعليق */", ""], answer: 1 },
+            { question: "ما هي البنية المستخدمة لتخزين عناصر متعددة في متغير واحد؟", options: ["Variable", "Function", "Array (المصفوفة)", "Object"], answer: 2 },
+            { question: "ما هو الخطأ البرمجي الذي يمنع الكود من العمل نهائياً لعدم اتباع قواعد اللغة؟", options: ["Syntax Error", "Logical Error", "Runtime Error", "Null Pointer"], answer: 0 },
+            { question: "ما هو نظام إدارة الإصدارات الأكثر شهرة بين المبرمجين؟", options: ["Git", "Docker", "Nginx", "Apache"], answer: 0 },
+            { question: "أي من اللغات التالية تُستخدم لتطوير تطبيقات الأيفون بشكل رسمي؟", options: ["Kotlin", "Swift", "C#", "Dart"], answer: 1 },
+            { question: "أي اللغات التالية تُستخدم لتطوير تطبيقات الأندرويد الأصلية (Native)؟", options: ["Kotlin", "Swift", "PHP", "HTML"], answer: 0 },
+            { question: "ما هو البروتوكول الأساسي لنقل البيانات وتصفح مواقع الويب بأمان؟", options: ["FTP", "HTTPS", "SMTP", "SSH"], answer: 1 },
+            { question: "ماذا تعني OOP في البرمجة？", options: ["Object-Oriented Programming", "Online Object Program", "Office Operating Protocol", "لا شيء مما سبق"], answer: 0 },
+            { question: "ما هي الأداة المستخدمة لتحويل الكود المكتوب بلغة عالية المستوى إلى لغة الآلة دفعة واحدة؟", options: ["Interpreter", "Compiler", "Linker", "Assembler"], answer: 1 },
+            { question: "في لغة بايثون، كيف نقوم بطباعة نص على الشاشة؟", options: ["echo()", "console.log()", "print()", "System.out.println()"], answer: 2 },
+            { question: "ما هو الـ Index (الفهرس) الخاص بأول عنصر في المصفوفة في معظم اللغات؟", options: ["1", "0", "-1", "لا يوجد فهرس"], answer: 1 },
+            { question: "أي مما يلي يُسخدم لبناء وتنسيق وتصميم هيكل صفحة ويب فارغة؟", options: ["HTML", "JSON", "XML", "تأتي جاهزة دائماً"], answer: 0 },
+            { question: "أي من القيم التالية تُمثل قيمة منطقية (Boolean)؟", options: ["'True'", "true", "10", "Null"], answer: 1 },
+            { question: "ما هي وظيفة الدالة `Math.max(1, 5, 3)`؟", options: ["إرجاع الرقم الأصغر", "إرجاع الرقم الأكبر", "حساب المتوسط", "تقريب الأرقام"], answer: 1 },
+            { question: "ما هو نظام التشغيل مفتوب المصدر المبني على لينكس ويشغل معظم الهواتف الذكية؟", options: ["iOS", "Windows Phone", "Android", "Ubuntu Touch"], answer: 2 },
+            { question: "أي نوع من قواعد البيانات يعتمد على الجداول والعلاقات؟", options: ["NoSQL", "Relational Databases (SQL)", "Graph Databases", "Flat Files"], answer: 1 },
+            { question: "ما هو الاختصار البرمجي الشهير لمبدأ عدم تكرار الكود البرمجي؟", options: ["DRY (Don't Repeat Yourself)", "KISS", "SOLID", "YAGNI"], answer: 0 },
+            { question: "ما وظيفة الكلمة المفتاحية `return` داخل الدالة؟", options: ["إنهاء الدالة وإرجاع قيمة معينة", "تكرار الدالة", "حذف الدالة", "استدعاء دالة أخرى"], answer: 0 },
+            { question: "ماذا تُسمى العملية التي نقوم فيها بالبحث عن الأخطاء وإصلاحها في الكود؟", options: ["Compiling", "Debugging", "Encrypting", "Refactoring"], answer: 1 },
+            { question: "أي مما يلي يُعد محرر أكواد برمجية (IDE/Editor) شهير؟", options: ["VS Code", "Photoshop", "Excel", "Chrome"], answer: 0 },
+            { question: "ما هي الصيغة القياسية لتبادل البيانات وتخزينها على الويب وتعتمد على الكائنات؟", options: ["XML", "JSON", "YAML", "CSV"], answer: 1 },
+            { question: "ماذا تعني الـ API في هندسة البرمجيات؟", options: ["Application Programming Interface", "Advanced Program Integration", "Automated Protocol Internet", "لا شيء مما سبق"], answer: 0 },
+            { question: "ما هي لغة البرمجة الشهيرة التي تحمل اسم جزيرة إندونيسية ومشهورة بشعار فنجان القهوة؟", options: ["Python", "Java", "Ruby", "C#"], answer: 1 },
+            { question: "ما النتيجة البرمجية لدمج النصين التاليين: 'A' + 'B'؟", options: ["AB", "A B", "Error", "0"], answer: 0 },
+            { question: "أي الكلمات التالية تُستخدم للتحقق من شرط بديل إذا كان الشرط الأول خاطئاً؟", options: ["else if", "switch", "while", "for"], answer: 0 },
+            { question: "ما هي الكلمة المفتاحية المستخدمة في لغة بايثون لتعريف دالة جديدة؟", options: ["function", "def", "func", "void"], answer: 1 },
+            { question: "ما معنى 'Null' في البرمجة؟", options: ["قيمة صفرية", "قيمة فارغة أو عدم وجود قيمة", "نص فارغ", "خطأ في الكود"], answer: 1 },
+            { question: "أي من البنى التحتية التالية تُمثل خادم الويب (Web Server) الشهير؟", options: ["Apache / Nginx", "MySQL", "MongoDB", "Docker"], answer: 0 },
+            { question: "ما هي التقنية التي تسمح بتشغيل التطبيقات داخل بيئات معزولة تُسمى الحاويات (Containers)؟", options: ["Kubernetes", "Docker", "Git", "Vagrant"], answer: 1 },
+            { question: "في الـ CSS، أي خاصية تُستخدم لتغيير لون النص؟", options: ["text-color", "color", "font-color", "background-color"], answer: 1 },
+            { question: "ما هي اللغة البرمجية المطورة من شركة مايكروسوفت وتعمل بكفاءة مع محرك دوت نت (.NET)؟", options: ["F#", "VB.NET", "C#", "كل ما سبق"], answer: 2 },
+            { question: "ماذا يسمى المفهوم البرمجي الذي يتيح لكائن وراثة خصائص كائن آخر؟", options: ["Encapsulation", "Inheritance (الوراثة)", "Polymorphism", "Abstraction"], answer: 1 },
+            { question: "ما هي أسرع ذاكرة وصول عشوائي للبيانات المؤقتة مخزنة داخل المعالج نفسه؟", options: ["Hard Disk", "SSD", "RAM", "Cache Memory"], answer: 3 },
+            { question: "ما وظيفة الدالة الكاشفة لطول النص أو مصفوفة في لغات مثل جافا سكريبت؟", options: ["size()", "count()", "length", "width"], answer: 2 },
+            { question: "ما هو النطاق التخزيني للمتغيرات التي يمكن الوصول إليها من أي مكان داخل الكود البرمجي؟", options: ["Local Scope", "Global Scope", "Block Scope", "Function Scope"], answer: 1 }
+        ],
+        graphic: [
+            { question: "أي برنامج يستخدم لتصميم الشعارات الفيكتور (Vector) بدقة عالية؟", options: ["Photoshop", "Adobe Illustrator", "Premiere", "InDesign"], answer: 1 },
+            { question: "ما هو نظام الألوان المخصص لشاشات العرض الرقمية؟", options: ["CMYK", "RGB", "Grayscale", "Monochrome"], answer: 1 },
+            { question: "أي أداة تستخدم لقص الصور بدقة في الفوتوشوب؟", options: ["Pen Tool", "Brush Tool", "Gradient Tool", "Zoom Tool"], answer: 0 },
+            { question: "ما هو نظام الألوان المخصص للمطبوعات الورقية؟", options: ["RGB", "CMYK", "Lab Color", "Hex Color"], answer: 1 },
+            { question: "ما معنى مصطلح الاختصار (DPI) في التصميم والطباعة؟", options: ["Dots Per Inch", "Design Per Image", "Digital Photo Integration", "لا شيء مما سبق"], answer: 0 },
+            { question: "أي الصيغ التالية تدعم الشفافية للصور (Transparent Background)؟", options: ["JPEG", "PNG", "BMP", "GIF فقط للصور متحركة"], answer: 1 },
+            { question: "ما هو البرنامج الرائد عالمياً في تحرير وتعديل صور الراستر والريتاتش؟", options: ["Illustrator", "Photoshop", "CorelDraw", "InDesign"], answer: 1 },
+            { question: "أي من البرامج التالية متخصص في تصميم وتنسيق الكتب والمجلات المطبوعة ذات الصفحات المتعددة؟", options: ["Photoshop", "Adobe InDesign", "After Effects", "Premiere"], answer: 1 },
+            { question: "ما المقصود بمصطلح 'Typography' في التصميم؟", options: ["فن اختيار وتنسيق الخطوط", "تعديل ألوان الصور", "دمج الصور وتداخلها", "رسم الأشكال الهندسية"], answer: 0 },
+            { question: "ما الاختصار اللوني لرمز اللون الأبيض بالكامل في لغة الويب (Hex Code)؟", options: ["#000000", "#FFFFFF", "#FF0000", "#GGGGGG"], answer: 1 },
+            { question: "ماذا يسمى الشعار المكون من حروف نصية فقط دون أي رمز رسومي؟", options: ["Iconic Logo", "Logotype / Wordmark", "Combination Mark", "Emblem"], answer: 1 },
+            { question: "أي صيغة مما يلي تُعد صيغة فيكتور مفتوحة ومناسبة لمواقع الويب؟", options: ["SVG", "PNG", "JPEG", "TIFF"], answer: 0 },
+            { question: "ما معنى مصطلح 'Resolution' في عالم الجرافيك؟", options: ["حجم أبعاد الملف", "دقة ووضوح الصورة (عدد البكسلات)", "امتداد الصورة", "نوع الخط المستخدم"], answer: 1 },
+            { question: "أي أداة في برامج التصميم تستخدم لنسخ تدرج لوني أو لون محدد من صورة أخرى؟", options: ["Eyedropper Tool", "Crop Tool", "Eraser Tool", "Move Tool"], answer: 0 },
+            { question: "ما هو البرنامج الشهير من أدوبي المستخدم لصناعة الرسوم المتحركة والمؤثرات البصرية (VFX)؟", options: ["Premiere Pro", "After Effects", "Audition", "Lightroom"], answer: 1 },
+            { question: "ما هو اللون الناتج عن دمج جميع ألوان نظام الـ RGB بكثافة كاملة؟", options: ["الأسود", "الأبيض", "الرمادي", "الأزرق"], answer: 1 },
+            { question: "ما هو اللون الناتج عن دمج جميع ألوان نظام الـ CMYK بكثافة كاملة؟", options: ["الأبيض", "الأسود القريب للحقيقي", "الأصفر الباهت", "الأحمر اللامع"], answer: 1 },
+            { question: "ما هي الأداة السحرية المعتمدة على الذكاء الاصطناعي حالياً لإزالة العناصر الذكية بفوتوشوب؟", options: ["Lasso Tool", "Generative Fill", "Clone Stamp", "Magic Wand"], answer: 1 },
+            { question: "ماذا يعني مصطلح 'Contrast' في مبادئ التصميم الجرافيكي؟", options: ["التباين (الافتلاف الواضح بين العناصر كالغامق والفاتح)", "التوازن والتماثل", "المحاذاة التلقائية", "تكرار النمط الرسوماتي"], answer: 0 },
+            { question: "ما المقصود بالـ 'White Space' أو الفراغ السلبي في التصميم؟", options: ["مساحة فارغة تترك عمداً لإراحة العين وإبراز العناصر", "خطأ في التصميم يجب ملؤه فوراً", "مساحة مخصصة للون الأبيض فقط", "خلفية التصميم المطبوع"], answer: 0 },
+            { question: "ماذا تُسمى الأشكال التي لا تفقد دقتها ووضوحها أبداً مهما قمت بتكبيرها؟", options: ["Raster Images", "Vector Images", "Pixels", "Bitmaps"], answer: 1 },
+            { question: "أي أداة تستخدم لعمل تدرج لوني انسيابي ممتد بين لونين أو أكثر؟", options: ["Gradient Tool", "Brush Tool", "Paint Bucket", "Pen Tool"], answer: 0 },
+            { question: "ما الاختصار لرمز اللون الأسود في نظام الـ Hex Code؟", options: ["#FFFFFF", "#000000", "#111111", "#999999"], answer: 1 },
+            { question: "ما هي عائلة الخطوط التي تتميز بوجود زوائد وحواف صغيرة مدببة في نهايات الحروف (مثل Times New Roman)؟", options: ["Sans-Serif", "Serif", "Script", "Display"], answer: 1 },
+            { question: "ما هي عائلة الخطوط العصرية التي تخلو من أي زوائد في نهايات الحروف (مثل Arial)؟", options: ["Serif", "Sans-Serif", "Decorative", "Monospace"], answer: 1 },
+            { question: "ما هو الاختصار البرمجي الشهير للتراجع عن خطوة سابقة في الفوتوشوب؟", options: ["Ctrl + C", "Ctrl + Z", "Ctrl + X", "Ctrl + S"], answer: 1 },
+            { question: "ما وظيفة الطبقات (Layers) في برامج التصميم؟", options: ["تنظيم وتفصيل عناصر التصميم فوق بعضها بشكل مستقل", "دمج الألوان تلقائياً", "تقليل حجم الملف النهائي", "تغيير خطوط النصوص فقط"], answer: 0 },
+            { question: "ما المصطلح الذي يعبر عن درجة شفافية العنصر أو الطبقة في التصميم؟", options: ["Opacity", "Saturation", "Brightness", "Contrast"], answer: 0 },
+            { question: "ماذا يطلق على التعديل اللوني الذي يعبر عن مدى تشبع ونقاء اللون؟", options: ["Hue", "Saturation", "Lightness", "Exposure"], answer: 1 },
+            { question: "ما هو الاختصار لاسم اللون الممثل بحرف K في نظام الألوان الطباعي CMYK؟", options: ["Key (Black)", "Khaki", "Krypton", "King Blue"], answer: 0 },
+            { question: "أي صيغة صور تعتبر الأفضل للاستخدام الفوتوغرافي عالي الجودة والريتاتش الاحترافي بالكاميرات؟", options: ["JPEG", "RAW", "PNG", "GIF"], answer: 1 },
+            { question: "أي أداة تُستعمل لقص أجزاء من الصورة الإجمالية وتعديل أبعاد إطار التصميم؟", options: ["Crop Tool", "Slice Tool", "Marquee Tool", "Move Tool"], answer: 0 },
+            { question: "ما هو البرنامج المنافس المجاني ومفتوح المصدر لبرنامج أدوبي فوتوشوب؟", options: ["GIMP", "Inkscape", "Blender", "Canva"], answer: 0 },
+            { question: "ما هو الموقع والتطبيق السحابي الشهير جداً حالياً للتصاميم السريعة والقوالب الجاهزة؟", options: ["Canva", "Behance", "Pinterest", "Figma"], answer: 0 },
+            { question: "أي تطبيق من أدوبي متخصص بالكامل في واجهات المستخدم وتجربة المستخدم (UI/UX)؟", options: ["Adobe XD", "Adobe Premiere", "Adobe Dimension", "Adobe Acrobat"], answer: 0 },
+            { question: "ما المفهوم الذي يطلق على محاكاة الإضاءة والظلال لعنصر ما ليبدو ثلاثي الأبعاد؟", options: ["Shading (الظلال والتظليل)", "Blur", "Stroke", "Glow"], answer: 0 },
+            { question: "ما هي عجلة الألوان (Color Wheel)؟", options: ["أداة لاختيار وتنسيق العلاقات اللونية المتناسقة", "محرك لتلوين الصور القديمة", "لوحة مفاتيح المصمم", "قائمة الفلاتر الجاهزة"], answer: 0 },
+            { question: "ماذا تسمى الألوان المتقابلة مباشرة في عجلة الألوان؟", options: ["الألوان المتكاملة / المتممة (Complementary)", "الألوان المتشابهة", "الألوان الأحادية", "الألوان الثلاثية"], answer: 0 },
+            { question: "أي مما يلي يعتبر من الألوان الدافئة (Warm Colors)؟", options: ["الأزرق", "الأخضر", "الأحمر والبرتقالي", "البنفسجي"], answer: 2 },
+            { question: "أي مما يلي يعتبر من الألوان الباردة (Cool Colors)؟", options: ["الأصفر", "الأزرق والأخضر", "الأحمر", "الوردي"], answer: 1 },
+            { question: "ما هي الأداة المستخدمة في فوتوشوب لإصلاح عيوب البشرة عن طريق النسخ من منطقة سليمة مجاورة تلقائياً؟", options: ["Spot Healing Brush", "Eraser", "Gradient", "Bucket tool"], answer: 0 },
+            { question: "ما معنى الاختصار UI في مجالات التصميم؟", options: ["User Interface (واجهة المستخدم)", "User Integration", "Universal Icon", "Unique Identity"], answer: 0 },
+            { question: "ما معنى الاختصار UX في مجالات التصميم؟", options: ["User Experience (تجربة المستخدم)", "User X-ray", "Unique Example", "Unit Extension"], answer: 0 },
+            { question: "ما هي المنصة العالمية الأشهر التي يعرض فيها المصممون أعمالهم وبورتفوليو خاص بهم؟", options: ["Behance", "Facebook", "GitHub", "StackOverflow"], answer: 0 },
+            { question: "ما وظيفة الـ Smart Object في برنامج الفوتوشوب؟", options: ["الحفاظ على جودة الصورة الأصلية عند التكبير والتصغير المتكرر", "تحويل الصورة لفيكتور", "تلوين الصورة ذكياً", "حذف الخلفية تلقائياً"], answer: 0 },
+            { question: "ما المصطلح الذي يطلق على الحدود الخارجية أو الإطار المحيط بالشكل أو النص؟", options: ["Stroke", "Shadow", "Glow", "Bevel"], answer: 0 },
+            { question: "ما هي الألوان الأساسية في نظام الرسم التقليدي؟", options: ["الأحمر، الأصفر، الأزرق", "الأحمر، الأخضر، الأزرق", "الأسود والأبيض", "السيان والماجنتا"], answer: 0 },
+            { question: "ما المفهوم الذي يشير إلى مدى محاذاة العناصر وتوزيعها بشكل متناسق في المساحة؟", options: ["Alignment (المحاذاة)", "Proximity", "Repetition", "Scale"], answer: 0 },
+            { question: "أي صيغة صور تُستخدم لإنتاج صور متحركة قصيرة جداً وبسيطة؟", options: ["GIF", "PNG", "JPEG", "WebP الثابتة"], answer: 0 },
+            { question: "ما معنى خاصية الـ Aspect Ratio في التصميم والفيديو؟", options: ["نسبة العرض إلى الارتفاع للإطار", "درجة نقاء الصوت", "عدد الإطارات في الثانية", "مستوى جودة الألوان"], answer: 0 }
+        ],
+        english_beginner: [
+            { question: "Choose the correct answer: I _______ a student.", options: ["am", "is", "are", "be"], answer: 0 },
+            { question: "He _______ his homework every day.", options: ["do", "does", "doing", "done"], answer: 1 },
+            { question: "Look at _______ birds up in the sky!", options: ["this", "that", "these", "those"], answer: 3 },
+            { question: "Trick: We went to Cairo _______ car.", options: ["by", "in", "with", "on"], answer: 0 },
+            { question: "Trick: My brother is afraid _______ dogs.", options: ["from", "of", "with", "at"], answer: 1 },
+            { question: "Choose the correct pronoun: This is Ali's book. Give it to _______.", options: ["he", "him", "his", "himself"], answer: 1 },
+            { question: "She _______ coffee in the morning.", options: ["drink", "drinks", "drinking", "drank"], answer: 1 },
+            { question: "They _______ at school yesterday.", options: ["was", "were", "are", "been"], answer: 1 },
+            { question: "Trick: I usually sleep _______ night.", options: ["in", "on", "at", "for"], answer: 2 },
+            { question: "Trick: Open the door, _______?", options: ["will you", "don't you", "do you", "won't you"], answer: 0 },
+            { question: "What is the opposite of 'Big'?", options: ["Large", "Small", "Tall", "Heavy"], answer: 1 },
+            { question: "How _______ money do you need?", options: ["many", "much", "few", "long"], answer: 1 },
+            { question: "How _______ books are on the desk?", options: ["much", "many", "long", "any"], answer: 1 },
+            { question: "Trick: Every student _______ a pen.", options: ["have", "has", "having", "are having"], answer: 1 },
+            { question: "Choose the correct spelling:", options: ["Apple", "Aple", "Appel", "Apla"], answer: 0 },
+            { question: "We _______ watch TV tonight.", options: ["will", "are", "going", "shall to"], answer: 0 },
+            { question: "It is raining outside. Don't forget _______ umbrella.", options: ["your", "you", "yours", "mine"], answer: 0 },
+            { question: "Trick: One of my friends _______ coming today.", options: ["is", "are", "am", "be"], answer: 0 },
+            { question: "The baby is sleeping. Please be _______.", options: ["quiet", "quite", "quit", "quietly"], answer: 0 },
+            { question: "Trick: I am looking forward to _______ you.", options: ["see", "seeing", "saw", "seen"], answer: 1 },
+            { question: "Water _______ at 100 degrees.", options: ["boil", "boils", "boiling", "boiled"], answer: 1 },
+            { question: "Trick: He prefers tea _______ coffee.", options: ["than", "to", "from", "on"], answer: 1 },
+            { question: "This cake tastes very _______.", options: ["sweetly", "sweet", "sweets", "sweetest"], answer: 1 },
+            { question: "_______ you speak English?", options: ["Are", "Do", "Is", "Have"], answer: 1 },
+            { question: "Trick: The police _______ investigating the crime.", options: ["is", "are", "was", "has"], answer: 1 },
+            { question: "What is the past tense of 'Eat'?", options: ["Eaten", "Ate", "Eating", "Eats"], answer: 1 },
+            { question: "I have _______ apple in my bag.", options: ["a", "an", "the", "no article"], answer: 1 },
+            { question: "Trick: It has been raining _______ two hours.", options: ["since", "for", "from", "in"], answer: 1 },
+            { question: "Where _______ you go last weekend?", options: ["do", "does", "did", "done"], answer: 2 },
+            { question: "Trick: This is _______ useful book.", options: ["a", "an", "the", "any"], answer: 0 },
+            { question: "He is the _______ boy in the class.", options: ["tall", "taller", "tallest", "most tall"], answer: 2 },
+            { question: "Trick: If I _______ rich, I would buy a car.", options: ["am", "was", "were", "will be"], answer: 2 },
+            { question: "We always listen _______ our teacher.", options: ["to", "for", "at", "with"], answer: 0 },
+            { question: "Trick: Statistics _______ a difficult subject.", options: ["is", "are", "were", "be"], answer: 0 },
+            { question: "There are some _______ on the table.", options: ["potato", "potatoes", "potatos", "potato's"], answer: 1 },
+            { question: "I don't have _______ free time today.", options: ["some", "any", "many", "no"], answer: 1 },
+            { question: "Trick: The news _______ very good today.", options: ["is", "are", "were", "been"], answer: 0 },
+            { question: "Can you help me? I _______ find my keys.", options: ["can't", "don't", "am not", "not"], answer: 0 },
+            { question: "Trick: She is good _______ playing tennis.", options: ["in", "at", "with", "for"], answer: 1 },
+            { question: "Listen! Someone _______ singing.", options: ["is", "are", "am", "be"], answer: 0 },
+            { question: "Trick: Ten miles _______ a long distance to walk.", options: ["is", "are", "were", "be"], answer: 0 },
+            { question: "Which word is a color?", options: ["Car", "Blue", "Happy", "Book"], answer: 1 },
+            { question: "Trick: You should avoid _______ fast food.", options: ["eat", "to eat", "eating", "ate"], answer: 2 },
+            { question: "This is my house and that is _______.", options: ["their", "theirs", "them", "they"], answer: 1 },
+            { question: "Trick: I cut _______ while cooking.", options: ["me", "myself", "mine", "my"], answer: 1 },
+            { question: "What do you call a day before today?", options: ["Tomorrow", "Yesterday", "Tonight", "Next week"], answer: 1 },
+            { question: "Trick: Neither Ahmad nor Ali _______ there yesterday.", options: ["was", "were", "are", "been"], answer: 0 },
+            { question: "Which month comes after January?", options: ["March", "February", "April", "May"], answer: 1 },
+            { question: "Trick: He left the room without _______ anything.", options: ["say", "to say", "saying", "said"], answer: 2 },
+            { question: "I usually go to bed _______ 10 PM.", options: ["at", "on", "in", "to"], answer: 0 }
+        ],
+        english: [
+            { question: "Identify the noun in the sentence: 'The cat slept on the rug.'", options: ["slept", "on", "cat", "beautiful"], answer: 2 },
+            { question: "Which word is a synonym of 'Happy'?", options: ["Sad", "Angry", "Joyful", "Tired"], answer: 2 },
+            { question: "Choose the correct verb: 'They _______ football every Friday.'", options: ["plays", "play", "playing", "played"], answer: 1 },
+            { question: "What is the past tense of the verb 'Go'?", options: ["Goed", "Gone", "Went", "Going"], answer: 2 },
+            { question: "Choose the correct pronoun: 'Sarah is an engineer. ___ works at Google.'", options: ["He", "She", "It", "They"], answer: 1 },
+            { question: "Which word is an adjective?", options: ["Quickly", "Run", "Beautiful", "Happiness"], answer: 2 },
+            { question: "What is the plural form of 'Child'?", options: ["Childs", "Children", "Childrens", "Childes"], answer: 1 },
+            { question: "Fill in the blank: 'I have been living here ___ 2015.'", options: ["for", "since", "in", "during"], answer: 1 },
+            { question: "Choose the correct article: 'He is ___ honest man.'", options: ["a", "an", "the", "No article"], answer: 1 },
+            { question: "What is the antonym of 'Brave'?", options: ["Cowardly", "Strong", "Smart", "Happy"], answer: 0 },
+            { question: "Identify the adverb in this sentence: 'He ran quickly to the bus.'", options: ["He", "ran", "quickly", "bus"], answer: 2 },
+            { question: "Which sentence is in the Present Perfect tense?", options: ["I am eating.", "I ate an apple.", "I have eaten breakfast.", "I will eat later."], answer: 2 },
+            { question: "What is the plural of 'Mouse' (the animal)?", options: ["Mouses", "Mice", "Mices", "Mouse"], answer: 1 },
+            { question: "Choose the correct form: 'If it rains tomorrow, we _______ the trip.'", options: ["cancel", "will cancel", "canceled", "would cancel"], answer: 1 },
+            { question: "What is a person who writes books called?", options: ["Actor", "Author", "Chef", "Pilot"], answer: 1 },
+            { question: "Which word is spelled correctly?", options: ["Beautiful", "Beautifull", "Beautifu", "Bautiful"], answer: 0 },
+            { question: "Fill in the blank: 'Look! The birds _______ in the sky.'", options: ["fly", "are flying", "flied", "flies"], answer: 1 },
+            { question: "What is the opposite of 'Heavy'?", options: ["Light", "Thin", "Small", "Soft"], answer: 0 },
+            { question: "Choose the correct preposition: 'She is interested ___ learning languages.'", options: ["on", "at", "in", "for"], answer: 2 },
+            { question: "Which of these is a coordinating conjunction (FANBOYS)?", options: ["Because", "Although", "But", "Since"], answer: 2 },
+            { question: "What is the comparative form of 'Good'?", options: ["Gooder", "Better", "Best", "More good"], answer: 1 },
+            { question: "What is the superlative form of 'Bad'?", options: ["Badder", "Worse", "Worst", "Most bad"], answer: 2 },
+            { question: "Fill in the blank: 'Neither John nor his friends ___ coming.'", options: ["is", "are", "am", "be"], answer: 1 },
+            { question: "What does the idiom 'Piece of cake' mean?", options: ["A delicious dessert", "Very easy", "Very expensive", "Hard work"], answer: 1 },
+            { question: "Choose the correct spelling:", options: ["Receive", "Recieve", "Receve", "Ricieve"], answer: 0 },
+            { question: "Which punctuation mark is used to show sudden emotion or shock?", options: ["Period", "Comma", "Exclamation mark", "Question mark"], answer: 2 },
+            { question: "What is the plural form of 'Knife'?", options: ["Knifes", "Knives", "Knife", "Knifess"], answer: 1 },
+            { question: "Fill in the blank: 'You _______ smoke in the hospital. It is forbidden.'", options: ["must", "mustnot / mustn't", "don't have to", "should"], answer: 1 },
+            { question: "What is the past participle of 'Write'?", options: ["Wrote", "Written", "Writing", "Writes"], answer: 1 },
+            { question: "Select the countable noun:", options: ["Water", "Information", "Apple", "Rice"], answer: 2 },
+            { question: "Select the uncountable noun:", options: ["Chair", "Coin", "Money", "Song"], answer: 2 },
+            { question: "What is the synonym of 'Smart'?", options: ["Intelligent", "Dull", "Lazy", "Slow"], answer: 0 },
+            { question: "Complete the sentence: 'This is the book ___ I bought yesterday.'", options: ["who", "which", "where", "whose"], answer: 1 },
+            { question: "Complete the sentence: 'The man ___ lives next door is a doctor.'", options: ["who", "which", "whom", "whose"], answer: 0 },
+            { question: "What does the prefix 'un-' usually mean? (e.g., unhappy)", options: ["Again", "Not", "Before", "Too much"], answer: 1 },
+            { question: "What does the suffix '-less' mean? (e.g., fearless)", options: ["Full of", "Without", "Capable of", "Like"], answer: 1 },
+            { question: "Choose the correct verb: 'The news _______ shocking.'", options: ["is", "are", "were", "be"], answer: 0 },
+            { question: "What time is it if it's 'a quarter to five'?", options: ["5:15", "4:45", "5:45", "4:15"], answer: 1 },
+            { question: "What is the opposite of 'Cheap'?", options: ["Expensive", "Free", "Low", "Poor"], answer: 0 },
+            { question: "Which word means 'a large body of water surrounded by land'?", options: ["River", "Ocean", "Lake", "Mountain"], answer: 2 },
+            { question: "Choose the correct word: 'I can _______ you clearly.'", options: ["hear", "here", "hare", "hire"], answer: 0 },
+            { question: "Choose the correct word: 'This is _______ house.'", options: ["there", "their", "they're", "theirs"], answer: 1 },
+            { question: "What is the past tense of 'Read'?", options: ["Read (pronounced red)", "Road", "Reading", "Readed"], answer: 0 },
+            { question: "Fill in the blank: 'We usually go to the beach ___ summer.'", options: ["at", "on", "in", "for"], answer: 2 },
+            { question: "Fill in the blank: 'The meeting is scheduled ___ 10:00 AM.'", options: ["in", "on", "at", "by"], answer: 2 },
+            { question: "What is the plural form of 'Sheep'?", options: ["Sheeps", "Sheep", "Sheepes", "Ship"], answer: 1 },
+            { question: "Which of the following is a silent letter in the word 'Knife'?", options: ["K", "N", "I", "F"], answer: 0 },
+            { question: "Which of the following is a silent letter in the word 'Listen'?", options: ["L", "S", "T", "N"], answer: 2 },
+            { question: "What is the main topic of a story called?", options: ["Character", "Theme", "Setting", "Plot"], answer: 1 },
+            { question: "Choose the correct sentence:", options: ["She don't like milk.", "She doesn't likes milk.", "She doesn't like milk.", "She not like milk."], answer: 2 }
+        ],
+        german_beginner: [
+            { question: "ما معنى تحية الصباح الأساسية بالألمانية 'Guten Morgen'؟", options: ["مساء الخير", "تصبح على خير", "صباح الخير", "وداعاً"], answer: 2 },
+            { question: "كيف تقول 'شكراً جزيلاً' بشكل مبسط؟", options: ["Bitte", "Hallo", "Danke", "Tschüss"], answer: 2 },
+            { question: "ما هي ترجمة كلمة 'Wasser'؟", options: ["حليب", "ماء", "عصير", "شاي"], answer: 1 },
+            { question: "تريك الحروف: أي من الحروف التالية يحتوي على (Umlaut) نقطتين فوق الحرف؟", options: ["A", "Ä", "B", "Z"], answer: 1 },
+            { question: "الأرقام: ما الرقم الذي يكمل المتتالية: Eins, Zwei, Drei, _______؟", options: ["Vier", "Fünf", "Sechs", "Null"], answer: 0 },
+            { question: "ما معنى كلمة 'Ja' و 'Nein' الشهيرة؟", options: ["نعم ولا", "أهلاً ووداعاً", "جيد وسيء", "شكراً وعفواً"], answer: 0 },
+            { question: "كيف تقول مع السلامة بشكل غير رسمي (تريك الأصدقاء)؟", options: ["Guten Tag", "Tschüss", "Bitte", "Danke"], answer: 1 },
+            { question: "ما معنى كلمة 'Katze' الأليفة؟", options: ["كلب", "قطة", "طائر", "أرنب"], answer: 1 },
+            { question: "كيف تسأل شخصاً عن حاله للمبتدئين؟", options: ["Wie heißt du?", "Wie geht es dir?", "Wo wohnst du?", "Wer bist du?"], answer: 1 },
+            { question: "ما معنى كلمة 'Brot'؟", options: ["زبدة", "جبنة", "خبز", "لحم"], answer: 2 }
+        ],
+        german: [
+            { question: "Was bedeutet 'Guten Morgen'?", options: ["Good afternoon", "Good night", "Good morning", "Goodbye"], answer: 2 },
+            { question: "Wie sagt man 'Thank you' auf Deutsch?", options: ["Bitte", "Hallo", "Danke", "Tschüss"], answer: 2 },
+            { question: "Was ist 'Wasser'?", options: ["Milk", "Water", "Juice", "Tea"], answer: 1 },
+            { question: "Wie heißt 'the book' auf Deutsch?", options: ["Der Buch", "Die Buch", "Das Buch", "Den Buch"], answer: 2 },
+            { question: "Was bedeutet 'Auf Wiedersehen'?", options: ["Welcome", "Good luck", "Goodbye", "Please"], answer: 2 },
+            { question: "Wie konjugiert man 'sein' für 'ich'?", options: ["bist", "ist", "bin", "sind"], answer: 2 },
+            { question: "Wie sagt man 'Apple' auf Deutsch?", options: ["Apfel", "Orange", "Brot", "Käse"], answer: 0 },
+            { question: "Was ist die Farbe 'Rot'?", options: ["Blue", "Green", "Red", "Yellow"], answer: 2 },
+            { question: "Was bedeutet 'Ja' und 'Nein'?", options: ["Yes and No", "Hello and Bye", "Good and Bad", "Thanks and Please"], answer: 0 },
+            { question: "Wie heißt 'the school' auf Deutsch?", options: ["Der Schule", "Die Schule", "Das Schule", "Ein Schule"], answer: 1 },
+            { question: "Zähle: Eins, Zwei, Drei, _______?", options: ["Vier", "Fünf", "Sechs", "Null"], answer: 0 },
+            { question: "Was bedeutet 'Milch'?", options: ["Meat", "Milk", "Juice", "Water"], answer: 1 },
+            { question: "Wie fragt man 'How are you?'?", options: ["Wie heißt du?", "Wie geht es dir?", "Wo wohnst du?", "Wer bist du?"], answer: 1 },
+            { question: "Was ist 'Katze'?", options: ["Dog", "Cat", "Bird", "Horse"], answer: 1 },
+            { question: "Was ist 'Hund'?", options: ["Cat", "Mouse", "Dog", "Fish"], answer: 2 },
+            { question: "Was bedeutet 'Gute Nacht'?", options: ["Good morning", "Good night", "Good evening", "Hello"], answer: 1 },
+            { question: "Wie heißt 'the man' auf Deutsch?", options: ["Der Mann", "Die Mann", "Das Mann", "Den Mann"], answer: 0 },
+            { question: "Wie heißt 'the woman' auf Deutsch?", options: ["Der Frau", "Die Frau", "Das Frau", "Ein Frau"], answer: 1 },
+            { question: "Was bedeutet 'Brot'?", options: ["Butter", "Cheese", "Bread", "Meat"], answer: 2 },
+            { question: "Welche Farbe ist 'Blau'?", options: ["Black", "Yellow", "Blue", "Green"], answer: 2 },
+            { question: "Welche Farbe ist 'Grün'?", options: ["Gray", "Green", "White", "Pink"], answer: 1 },
+            { question: "Was bedeutet 'Mutter'?", options: ["Father", "Mother", "Brother", "Sister"], answer: 1 },
+            { question: "Was bedeutet 'Vater'?", options: ["Uncle", "Grandpa", "Father", "Son"], answer: 2 },
+            { question: "Was bedeutet das verb 'spielen'?", options: ["To work", "To sleep", "To play", "To dance"], answer: 2 },
+            { question: "Was bedeutet das verb 'lernen'?", options: ["To learn / study", "To laugh", "To live", "To love"], answer: 0 },
+            { question: "Wie sagt man 'Welcome' auf Deutsch?", options: ["Willkommen", "Tschüss", "Entschuldigung", "Gesundheit"], answer: 0 },
+            { question: "Was bedeutet 'Entschuldigung'?", options: ["Excuse me / Sorry", "Thank you", "You are welcome", "Goodbye"], answer: 0 },
+            { question: "Welche Zahl ist 'Zehn'?", options: ["2", "7", "10", "12"], answer: 2 },
+            { question: "Welche Zahl ist 'Fünf'?", options: ["4", "5", "15", "50"], answer: 1 },
+            { question: "Was ist ein 'Auto'?", options: ["Bicycle", "Train", "Car", "Airplane"], answer: 2 },
+            { question: "Was bedeutet 'Sonne'?", options: ["Moon", "Star", "Sun", "Sky"], answer: 2 },
+            { question: "Was bedeutet 'Mond'?", options: ["Sun", "Moon", "Cloud", "Rain"], answer: 1 },
+            { question: "Wie konjugiert man 'haben' für 'du'?", options: ["habe", "hast", "hat", "haben"], answer: 1 },
+            { question: "Was bedeutet 'Frühstück'?", options: ["Breakfast", "Lunch", "Dinner", "Food"], answer: 0 },
+            { question: "Was bedeutet 'Fleisch'?", options: ["Vegetables", "Fruit", "Meat", "Fish"], answer: 2 },
+            { question: "Was bedeutet 'Käse'?", options: ["Milk", "Cheese", "Butter", "Egg"], answer: 1 },
+            { question: "Wie sagt man 'Where' auf Deutsch?", options: ["Wer", "Wo", "Was", "Wie"], answer: 1 },
+            { question: "Wie sagt man 'Who' auf Deutsch?", options: ["Wo", "Wer", "Warum", "Wann"], answer: 1 },
+            { question: "Was bedeutet 'Warum'?", options: ["Who", "Where", "Why", "When"], answer: 2 },
+            { question: "Was bedeutet 'Freund'?", options: ["Enemy", "Teacher", "Friend", "Neighbor"], answer: 2 },
+            { question: "Wie heißt 'the child' auf Deutsch?", options: ["Der Kind", "Die Kind", "Das Kind", "Ein Kind"], answer: 2 },
+            { question: "Was bedeutet 'Arbeit'?", options: ["Hobby", "Work", "Vacation", "School"], answer: 1 },
+            { question: "Was bedeutet das verb 'trinken'?", options: ["To eat", "To drink", "To think", "To drive"], answer: 1 },
+            { question: "Was bedeutet das verb 'essen'?", options: ["To sit", "To stand", "To eat", "To sleep"], answer: 2 },
+            { question: "Wie heißt 'the house' auf Deutsch?", options: ["Der Haus", "Die Haus", "Das Haus", "Den Haus"], answer: 2 },
+            { question: "Was bedeutet 'Guten Abend'?", options: ["Good morning", "Good afternoon", "Good evening", "Good night"], answer: 2 },
+            { question: "Welche Farbe ist 'Schwarz'?", options: ["White", "Black", "Yellow", "Brown"], answer: 1 },
+            { question: "Welche Farbe ist 'Weiß'?", options: ["White", "Red", "Blue", "Green"], answer: 0 },
+            { question: "Was bedeutet 'Tschüss'?", options: ["Hello", "Bye", "Please", "Thanks"], answer: 1 },
+            { question: "Was bedeutet 'Zeitung'?", options: ["Book", "Magazine", "Newspaper", "Letter"], answer: 2 }
+        ],
+        quran: [
+            { question: "كم عدد أجزاء القرآن الكريم؟", options: ["25 جزء", "30 جزء", "60 جزء", "114 جزء"], answer: 1 },
+            { question: "ما هي السورة الكريمة التي تعدل ثلث القرآن الكريم؟", options: ["سورة الفاتحة", "سورة الإخلاص", "سورة يس", "سورة الكهف"], answer: 1 },
+            { question: "ما هي أطول سورة في القرآن الكريم؟", options: ["سورة آل عمران", "سورة النساء", "سورة البقرة", "سورة المائدة"], answer: 2 },
+            { question: "ما هي أقصر سورة في القرآن الكريم؟", options: ["سورة الإخلاص", "سورة العصر", "سورة الكوثر", "سورة الناس"], answer: 2 },
+            { question: "ما هي السورة التي تُسمى عروس القرآن؟", options: ["سورة الرحمن", "سورة يس", "سورة الواقعة", "سورة الملك"], answer: 0 },
+            { question: "ما هي السورة التي تُسمى قلب القرآن؟", options: ["سورة يس", "سورة الفاتحة", "سورة البقرة", "سورة الكهف"], answer: 0 },
+            { question: "سورة بالقرآن الكريم لم تبدأ بالبسملة، فما هي؟", options: ["سورة يونس", "سورة التوبة", "سورة النمل", "سورة هود"], answer: 1 },
+            { question: "ما هي السورة التي تحتوي على بسملتين؟", options: ["سورة النمل", "سورة البقرة", "سورة الإسراء", "سورة النور"], answer: 0 },
+            { question: "كم عدد سُور القرآن الكريم؟", options: ["110 سورة", "114 سورة", "120 سورة", "100 سورة"], answer: 1 },
+            { question: "ما هي أعظم آية في القرآن الكريم؟", options: ["آية الدين", "آية الكرسي", "آخر آية في سورة البقرة", "أول آية في سورة الفاتحة"], answer: 1 },
+            { question: "في أي شهر نزل القرآن الكريم جملة واحدة إلى بيت العزة؟", options: ["شهر رجب", "شهر شعبان", "شهر رمضان", "شهر ذي الحجة"], answer: 2 },
+            { question: "ما هي السورة الملقبة بـ 'السبع المثاني'؟", options: ["سورة البقرة", "سورة يس", "سورة الفاتحة", "سورة الإخلاص"], answer: 2 },
+            { question: "من هو الصحابي الوحيد الذي ذُكر اسمه صراحة في القرآن الكريم؟", options: ["زيد بن حارثة", "أبو بكر الصديق", "عمر بن خطاب", "علي بن أبي طالب"], answer: 0 },
+            { question: "ما هي السورة التي تنتهي جميع آياتها بحرف السين؟", options: ["سورة الناس", "سورة الشمس", "سورة القلم", "سورة ق"], answer: 0 },
+            { question: "كم عدد السجدات في القرآن الكريم؟", options: ["10 سجدات", "12 سجدة", "15 سجدة", "20 سجدة"], answer: 2 },
+            { question: "ما هي السورة التي كُنيت باسم أحد الأنبياء وتبدأ بحروف 'الر'؟", options: ["سورة يونس", "سورة يوسف", "سورة إبراهيم", "كل ما سبق صحيح"], answer: 3 },
+            { question: "ما هي السورة التي تشفع لصاحبها وتنجيه من عذاب القبر؟", options: ["سورة الكهف", "سورة الملك", "سورة يس", "سورة السجدة"], answer: 1 },
+            { question: "على أي نبي من الأنبياء نزل الزبور؟", options: ["سيدنا موسى", "سيدنا عيسى", "سيدنا داود", "سيدنا إبراهيم"], answer: 2 },
+            { question: "ما هي السورة التي تسمى سورة القتال؟", options: ["سورة الأنفال", "سورة التوبة", "سورة محمد", "سورة الأحزاب"], answer: 2 },
+            { question: "ما هي السورة التي سُميت باسم ميقات زمني مبارك؟", options: ["سورة الفجر", "سورة العصر", "سورة الليل", "إما سورة الفجر أو العصر"], answer: 3 },
+            { question: "ما هي السورة التي ذكرت فيها قصص أصحاب الكهف وسيدنا موسى مع الخضر؟", options: ["سورة طه", "سورة الكهف", "سورة المائدة", "سورة الأنبياء"], answer: 1 },
+            { question: "ما هو الطائر الذي ذكر في القرآن أنه تكلم مع سيدنا سليمان؟", options: ["الغراب", "الهدهد", "الحمامة", "الصقر"], answer: 1 },
+            { question: "ما هو الحيوان الذي اتُّهم كذباً في قصة أحد الأنبياء؟", options: ["الحوت", "الذئب", "البقرة", "الكلب"], answer: 1 },
+            { question: "كم عدد سنوات نزول القرآن الكريم على الرسول ﷺ؟", options: ["13 سنة", "10 سنوات", "23 سنة", "40 سنة"], answer: 2 },
+            { question: "أي سورة من السور التالية تُعتبر مكيّة؟", options: ["سورة الإخلاص", "سورة البقرة", "سورة آل عمران", "سورة المائدة"], answer: 0 },
+            { question: "ما هي أطول كلمة وردت في القرآن الكريم؟", options: ["فأسقيناكموه", "أنلزمكموها", "فسيكفيكهم", "فأسقيناكموه بسورة الحجر"], answer: 3 },
+            { question: "ما هي السورة التي تبدأ بـ 'المر'؟", options: ["سورة الرعد", "سورة الأعراف", "سورة يونس", "سورة لقمان"], answer: 0 },
+            { question: "ما هي السورة التي سميت باسم أحد أركان الإسلام الخمسة؟", options: ["سورة الصلاة", "سورة الزكاة", "سورة الحج", "سورة الصوم"], answer: 2 },
+            { question: "أي السور التالية تسمى باسم أجرام سماوية (كوكب / نجم / قمر)؟", options: ["سورة النجم", "سورة القمر", "سورة الشمس", "كل ما سبق"], answer: 3 },
+            { question: "في أي سورة وردت آية: 'إِنَّ مَعَ الْعُسْرِ يُسْرًا'؟", options: ["سورة الشرح", "سورة الضحى", "سورة التين", "سورة القدر"], answer: 0 },
+            { question: "ما هي السورة التي نزلت في أبي لهب وزوجته؟", options: ["سورة الماعون", "سورة المسد", "سورة الكافرون", "سورة الهمزة"], answer: 1 },
+            { question: "كم عدد الأنبياء الذين ذكروا بأسمائهم صراحة في القرآن؟", options: ["25 نبي", "5 أنبياء", "12 نبي", "50 نبي"], answer: 0 },
+            { question: "ما هي السورة التي تسمى الفاضحة لأنها فضحت المنافقين؟", options: ["سورة التوبة", "سورة المنافقون", "سورة الحشر", "سورة الأحزاب"], answer: 0 },
+            { question: "سورة تسمى بني إسرائيل، فما هو اسمها الحالي المشهور؟", options: ["سورة الإسراء", "سورة الكهف", "سورة مريم", "سورة يوسف"], answer: 0 },
+            { question: "ما هي السورة التي تعدل ربع القرآن الكريم؟", options: ["سورة الكافرون", "سورة الزلزلة", "سورة النصر", "سورة الإخلاص"], answer: 0 },
+            { question: "ما هي الحشرة التي أوحى الله سبحانه وتعالى إليها في القرآن؟", options: ["النملة", "النحلة", "البعوضة", "الذبابة"], answer: 1 },
+            { question: "ما هي أول سورة كاملة نزلت في المدينة المنورة؟", options: ["سورة البقرة", "سورة الفاتحة", "سورة الناس", "سورة العلق"], answer: 0 },
+            { question: "ما هي السورة التي تحث المسلمين على عدم التنابز بالألقاب وبها آداب التعامل؟", options: ["سورة الحجرات", "سورة لقمان", "سورة النور", "سورة الفرقان"], answer: 0 },
+            { question: "ما هي السورة التي سميت باسم امرأة فاضلة؟", options: ["سورة مريم", "سورة خديجة", "سورة عائشة", "سورة فاطمة"], answer: 0 },
+            { question: "في أي سورة ذكرت قصة ذي القرنين؟", options: ["سورة الكهف", "سورة الأنبياء", "سورة الصافات", "سورة ص"], answer: 0 },
+            { question: "ما هي السورة التي تبدأ بـ 'تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ'؟", options: ["سورة الفرقان", "سورة الملك", "سورة الواقعة", "سورة فاطمة"], answer: 1 },
+            { question: "ما اسم الملك الموكل بحراسة جهنم؟", options: ["رضوان", "مالك", "جبريل", "ميكائيل"], answer: 1 },
+            { question: "ما اسم الملك الموكل بحراسة الجنة جعلنا الله من أهلها؟", options: ["مالك", "رضوان", "إسرافيل", "عزرائيل"], answer: 1 },
+            { question: "ما هو الجبل الذي استقرت عليه سفينة سيدنا نوح عليه السلام؟", options: ["جبل الطور", "جبل الجودي", "جبل أحد", "جبل عرفات"], answer: 1 },
+            { question: "ما هي السورة التي سميت باسم حيوان ذبح لبني إسرائيل؟", options: ["سورة البقرة", "سورة الأنعام", "سورة النحل", "سورة الفيل"], answer: 0 },
+            { question: "أي سورة ذكرت فيها قصة طالوت وجالوت؟", options: ["سورة البقرة", "سورة آل عمران", "سورة المائدة", "سورة هود"], answer: 0 },
+            { question: "في أي سورة ورد مشروعية المسح على الخفين والوضوء بالتفصيل؟", options: ["سورة المائدة", "سورة النساء", "سورة البقرة", "سورة النور"], answer: 0 },
+            { question: "كم عدد السور التي تسمى باسم طيور أو حيوانات أو حشرات في القرآن؟", options: ["5 سور", "6 سور (البقرة، الأنعام، النحل، النمل، العنكبوت، الفيل)", "3 سور", "10 سور"], answer: 1 },
+            { question: "ما هي السورة التي تبدأ بـ 'يَا أَيُّهَا النَّبِيُّ اتَّقِ اللَّهَ'؟", options: ["سورة الأحزاب", "سورة الطلاق", "سورة التحريم", "سورة الممتحنة"], answer: 0 },
+            { question: "ما هي آخر سورة كاملة نزلت من القرآن الكريم؟", options: ["سورة النصر", "سورة الفاتحة", "سورة الناس", "سورة الإخلاص"], answer: 0 }
+        ],
+        ucmas: [
+            { question: "ما هو العداد المستخدم في حسابات الـ UCMAS؟", options: ["الآلة الحاسبة", "الآيباد", "الأباكس (Abacus)", "المسطرة الحاسبة"], answer: 2 },
+            { question: "ما ناتج العملية الحسابية السريعة: 5 + 4 - 3؟", options: ["5", "6", "7", "8"], answer: 1 },
+            { question: "تعتمد طريقة الـ UCMAS أساساً على تنشيط أي فص من الدماغ؟", options: ["الفص الأيمن", "الفص الأيسر", "الفص الخلفي", "كل فصوص الدماغ بالتساوي"], answer: 0 },
+            { question: "كم عدد الخرزات الموجودة في كل عمود في القسم السفلي لعداد الأباكس؟", options: ["3 خرزات", "4 خرزات", "5 خرزات", "خرزة واحدة"], answer: 1 },
+            { question: "كم قيمة الخرزة الواحدة العلوية (خرزة السماء) في عداد الأباكس؟", options: ["1", "5", "10", "50"], answer: 1 },
+            { question: "ما ناتج العملية: 2 + 2 + 5؟", options: ["8", "9", "10", "7"], answer: 1 },
+            { question: "ما ناتج العملية الحسابية الذهنية: 15 + 5 - 10؟", options: ["0", "5", "10", "15"], answer: 2 },
+            { question: "ما ناتج العملية: 4 + 5 - 2؟", options: ["5", "6", "7", "8"], answer: 2 },
+            { question: "ما ناتج العملية: 3 - 1 + 5؟", options: ["6", "7", "8", "9"], answer: 1 },
+            { question: "ما ناتج العملية الحسابية السريعة: 9 - 5 - 3؟", options: ["0", "1", "2", "3"], answer: 1 },
+            { question: "ما ناتج التحدي التخيلي التالي: 22 + 11؟", options: ["33", "44", "22", "11"], answer: 0 },
+            { question: "ما ناتج العملية: 50 + 5؟", options: ["50", "55", "100", "505"], answer: 1 },
+            { question: "ما ناتج العملية: 7 - 2 + 4؟", options: ["8", "9", "10", "7"], answer: 1 },
+            { question: "ما هو الصديق الصغير (Small Friend) للرقم 4 في نظام الـ UCMAS؟", options: ["1", "2", "3", "5"], answer: 0 },
+            { question: "ما هو الصديق الصغير للرقم 3 في الحساب الذهني؟", options: ["1", "2", "4", "5"], answer: 1 },
+            { question: "ما هو الصديق الصغير للرقم 2؟", options: ["3", "1", "4", "2"], answer: 0 },
+            { question: "ما هو الصديق الصغير للرقم 1؟", options: ["4", "3", "2", "5"], answer: 0 },
+            { question: "ما ناتج العملية التخيلية: 11 + 22 - 33؟", options: ["0", "11", "22", "33"], answer: 0 },
+            { question: "ما ناتج العملية: 8 - 5 + 1؟", options: ["2", "3", "4", "5"], answer: 2 },
+            { question: "ما ناتج العملية: 6 + 3 - 5؟", options: ["3", "4", "5", "6"], answer: 1 },
+            { question: "ما هو الصديق الكبير (Big Friend) للرقم 9 للوصول للقيمة 10؟", options: ["1", "2", "5", "9"], answer: 0 },
+            { question: "ما هو الصديق الكبير للرقم 8؟", options: ["2", "3", "4", "5"], answer: 0 },
+            { question: "ما هو الصديق الكبير للرقم 7؟", options: ["3", "2", "1", "5"], answer: 0 },
+            { question: "ما هو الصديق الكبير للرقم 6؟", options: ["4", "5", "6", "1"], answer: 0 },
+            { question: "ما هو الصديق الكبير للرقم 5؟", options: ["5", "1", "2", "10"], answer: 0 },
+            { question: "ما ناتج العملية السريعة: 4 - 3 + 5 - 1？", options: ["5", "6", "4", "3"], answer: 0 },
+            { question: "ما ناتج العملية: 12 + 5 + 2؟", options: ["17", "18", "19", "20"], answer: 2 },
+            { question: "ما ناتج العملية: 25 - 5 + 4؟", options: ["20", "24", "25", "29"], answer: 1 },
+            { question: "ما ناتج العملية: 9 - 4 - 5؟", options: ["0", "1", "2", "5"], answer: 0 },
+            { question: "ما ناتج العملية الحسابية: 33 + 55؟", options: ["88", "99", "77", "66"], answer: 0 },
+            { question: "ما ناتج العملية الحسابية: 44 - 22 + 55؟", options: ["77", "66", "88", "55"], answer: 0 },
+            { question: "ما ناتج التحدي: 5 + 3 + 1 - 9؟", options: ["0", "1", "2", "3"], answer: 0 },
+            { question: "ما ناتج التحدي: 2 + 2 - 4 + 5؟", options: ["5", "4", "3", "0"], answer: 0 },
+            { question: "ما ناتج التحدي: 7 - 5 + 2 - 4؟", options: ["0", "1", "2", "4"], answer: 0 },
+            { question: "ما ناتج العملية: 10 + 20 + 5؟", options: ["35", "30", "25", "40"], answer: 0 },
+            { question: "ما ناتج العملية: 99 - 55؟", options: ["44", "33", "22", "11"], answer: 0 },
+            { question: "ما ناتج العملية: 4 + 5 - 9؟", options: ["0", "1", "2", "9"], answer: 0 },
+            { question: "ما ناتج العملية الحسابية السريعة: 6 - 1 + 4؟", options: ["9", "8", "7", "10"], answer: 0 },
+            { question: "ما ناتج العملية: 13 - 3 + 5؟", options: ["15", "10", "20", "5"], answer: 0 },
+            { question: "ما ناتج العملية: 20 + 20 - 10؟", options: ["30", "20", "40", "10"], answer: 0 },
+            { question: "ما ناتج العملية: 8 - 3 + 4؟", options: ["9", "8", "7", "6"], answer: 0 },
+            { question: "ما ناتج العملية: 2 + 5 - 1؟", options: ["6", "5", "7", "4"], answer: 0 },
+            { question: "ما ناتج العملية: 15 + 12؟", options: ["27", "25", "28", "29"], answer: 0 },
+            { question: "ما ناتج العملية: 40 + 50؟", options: ["90", "80", "100", "70"], answer: 0 },
+            { question: "ما ناتج العملية: 88 - 33؟", options: ["55", "44", "66", "22"], answer: 0 },
+            { question: "ما ناتج العملية السريعة: 1 + 1 + 1 + 1 - 4؟", options: ["0", "1", "2", "4"], answer: 0 },
+            { question: "ما ناتج العملية: 5 + 2 - 7؟", options: ["0", "1", "2", "7"], answer: 0 },
+            { question: "ما ناتج العملية: 9 - 3 - 1؟", options: ["5", "6", "4", "7"], answer: 0 },
+            { question: "ما ناتج العملية الذهنية: 100 - 50 + 20؟", options: ["70", "50", "60", "80"], answer: 0 },
+            { question: "الهدف الأسمى لبرنامج الـ UCMAS هو تطوير القدرات العقلية ومهارة الذكاء والسرعة لـ؟", options: ["الأطفال والطلاب", "الآلات الحاسبة", "المدرسين فقط", "كبار السن"], answer: 0 }
+        ],
+        ict: [
+            { question: "ما هو العقل المدبر والمسؤول عن معالجة البيانات في الكمبيوتر؟", options: ["RAM", "Hard Disk", "CPU", "Power Supply"], answer: 2 },
+            { question: "أي مما يلي يعتبر وحدة إدخال فقط (Input Device)؟", options: ["الشاشة", "الطابعة", "لوحة المفاتيح (Keyboard)", "المكبرات الصوتية"], answer: 2 },
+            { question: "ما هو الاختصار المستخدم لعملية حفظ الملفات (Save)؟", options: ["Ctrl + C", "Ctrl + V", "Ctrl + S", "Ctrl + Z"], answer: 2 },
+            { question: "ما هي وحدة قياس سرعة معالجة البيانات في المعالجات (CPU) الحديثة؟", options: ["Gigabyte", "Gigahertz (GHz)", "Mbps", "Pixel"], answer: 1 },
+            { question: "أي مما يلي يعتبر نظام تشغيل (Operating System) للحواسيب؟", options: ["Google Chrome", "Microsoft Windows", "Microsoft Word", "Adobe Photoshop"], answer: 1 },
+            { question: "ما هي الذاكرة المتطايرة التي تفقد محتوياتها بمجرد انقطاع التيار الكهربائي؟", options: ["ROM", "RAM", "Hard Disk", "Flash Memory"], answer: 1 },
+            { question: "أي البرامج التالية يتبع حزمة أوفيس ومخصص لإنشاء الجداول الحسابية والرسوم البيانية؟", options: ["Word", "Excel", "PowerPoint", "Access"], answer: 1 },
+            { question: "ماذا يعني الاختصار الشهير (WWW) في عناوين المواقع الإلكترونية؟", options: ["World Wide Web", "World Wide Windows", "Web Wireless Word", "لا شيء مما سبق"], answer: 0 },
+            { question: "أي الاختصارات التالية يُستعمل لنسخ (Copy) نص أو ملف ما؟", options: ["Ctrl + X", "Ctrl + V", "Ctrl + C", "Ctrl + A"], answer: 2 },
+            { question: "أي الاختصارات التالية يُستعمل لصق (Paste) نص أو ملف تم نسخه؟", options: ["Ctrl + V", "Ctrl + P", "Ctrl + N", "Ctrl + Shift"], answer: 0 },
+            { question: "ما هو البرنامج المخصص لعرض صفحات الويب ومواقع الإنترنت؟", options: ["المعالج", "متصفح الويب (Web Browser)", "محرك البحث", "نظام التشغيل"], answer: 1 },
+            { question: "أي مما يلي يُعد محرك بحث شهير جداً عبر الإنترنت؟", options: ["Google", "Facebook", "Windows", "Excel"], answer: 0 },
+            { question: "ما هو أكبر حجم تخزيني للملفات بين الخيارات التالية؟", options: ["1000 Megabyte", "1 Gigabyte", "1 Terabyte", "100 Kilobyte"], answer: 2 },
+            { question: "ما هي الشبكة العالمية التي تربط ملايين الحواسيب حول العالم ببعضها البعض؟", options: ["الإنترنت", "الإنترانت", "الشبكة المحلية (LAN)", "الشبكة اللاسلكية فقط"], answer: 0 },
+            { question: "ما هو نوع الامتداد الخاص بالملفات النصية لبرنامج الـ Word الحديث؟", options: [".docx", ".xlsx", ".pptx", ".mp3"], answer: 0 },
+            { question: "ما هو نوع الامتداد الخاص بملفات عروض تلاقح الأفكار في برنامج الـ PowerPoint؟", options: [".pptx", ".docx", ".pdf", ".jpg"], answer: 0 },
+            { question: "أي البرامج التالية مخصص لتصفح وقراءة ملفات الكتب الإلكترونية الثابتة وغير القابلة للتعديل بسهولة؟", options: ["Adobe Acrobat reader (PDF)", "Word", "Excel", "Notepad"], answer: 0 },
+            { question: "ما وظيفة جدار الحماية (Firewall) في أنظمة الحاسوب؟", options: ["حماية الجهاز من الاختراقات والاتصالات غير المصرح بها", "تسريع الألعاب", "تنظيف الشاشة من الغبار", "توفير مساحة في الهارد ديسك"], answer: 0 },
+            { question: "ماذا تسمى البرمجيات الخبيثة التي تلحق الضرر بنظام الحاسوب وتسرق البيانات؟", options: ["البرامج المجانية", "الفيروسات والبرمجيات الخبيثة (Malware)", "برامج الحماية", "محررات النصوص"], answer: 1 },
+            { question: "أي الأجهزة التالية يُعتبر وحدة إخراج فقط (Output Device)؟", options: ["الفأرة (Mouse)", "الميكروفون", "الشاشة (Monitor)", "الماسح الضوئي (Scanner)"], answer: 2 },
+            { question: "ما هي الذاكرة المثبتة من المصنع وبها تعليمات بدء تشغيل الجهاز ولا يمكن مسحها بسهولة؟", options: ["RAM", "ROM", "SSD", "الهارد ديسك النقال"], answer: 1 },
+            { question: "أي مما يلي يعتبر بريداً إلكترونياً رسمياً لتبادل الرسائل؟", options: ["Gmail / Outlook", "WhatsApp", "YouTube", "TikTok"], answer: 0 },
+            { question: "ما معنى الاختصار الشهير ICT؟", options: ["Information and Communications Technology", "Internet Core Technology", "International Computer Tools", "لا شيء مما سبق"], answer: 0 },
+            { question: "كم عدد البت (Bits) التي يتكون منها البايت الواحد (1 Byte)؟", options: ["4 بت", "8 بت", "16 بت", "1024 بت"], answer: 1 },
+            { question: "ما هو نظام العد التكنولوجي الأساسي الذي يفهمه الكمبيوتر ويتكون من 0 و1 فقط؟", options: ["النظام العشري", "النظام الثنائي (Binary)", "النظام الثماني", "النظام الست عشري"], answer: 1 },
+            { question: "أي مما يلي يُستخدم لتخزين الملفات بشكل دائم داخل الحاسوب حتى بعد إغلاقه؟", options: ["RAM", "Hard Disk Drive (HDD/SSD)", "Cache", "CPU Registers"], answer: 1 },
+            { question: "ما هي أحدث وأسرع أنواع أقراص التخزين الصلبة الداخلية؟", options: ["HDD", "Floppy Disk", "SSD (Solid State Drive)", "CD-ROM"], answer: 2 },
+            { question: "ما الاختصار البرمجي لقص (Cut) ملف أو نص ونقله بالكامل لمكان آخر؟", options: ["Ctrl + X", "Ctrl + C", "Ctrl + V", "Ctrl + Z"], answer: 0 },
+            { question: "ما هو الاختصار المستخدم لطباعة (Print) ملف أو مستند ورقي؟", options: ["Ctrl + P", "Ctrl + S", "Ctrl + O", "Ctrl + F"], answer: 0 },
+            { question: "ما وظيفة مفتاح الـ Caps Lock الموجود في لوحة المفاتيح؟", options: ["الكتابة بحروف إنجليزية كبيرة (Capital Letters)", "حذف الكلمات", "إغلاق الحاسوب فوراً", "تفعيل الأرقام الجانبية"], answer: 0 },
+            { question: "أي مما يلي يعتبر امتداداً لملف صوتي فقط؟", options: [".mp3", ".mp4", ".jpg", ".exe"], answer: 0 },
+            { question: "أي مما يلي يعتبر امتداداً لملف فيديو؟", options: [".mp4", ".mp3", ".png", ".txt"], answer: 0 },
+            { question: "ماذا يسمى الرابط التشعبي الملون الذي عند الضغط عليه ينقلك لصفحة ويب أخرى؟", options: ["Hyperlink", "Domain", "IP Address", "Tag"], answer: 0 },
+            { question: "ما هو الـ IP Address في شبكات الحاسوب؟", options: ["العنوان الرقمي المميز والفريد لكل جهاز متصل بالشبكة", "اسم المستخدم للإنترنت", "سرعة المودم", "نوع كابل الشبكة"], answer: 0 },
+            { question: "ما هي التقنية اللاسلكية المستخدمة لربط الأجهزة القريبة ببعضها (مثل السماعات بالهاتف)؟", options: ["Wi-Fi", "Bluetooth", "4G", "Infrared"], answer: 1 },
+            { question: "أي مما يلي يعتبر منفذ اتصال (Port) شهير لتوصيل الفلاشات والفأرة بالحاسوب؟", options: ["HDMI", "VGA", "USB", "SATA"], answer: 2 },
+            { question: "ما الاختصار البرمجي المستخدم لاختيار وتحديد جميع العناصر أو النصوص دفعة واحدة (Select All)؟", options: ["Ctrl + A", "Ctrl + S", "Ctrl + X", "Ctrl + Shift"], answer: 0 },
+            { question: "أي مما يلي لا يعتبر من حزمة برامج مايكروسوفت أوفيس؟", options: ["Word", "Excel", "Publisher", "VLC Player"], answer: 3 },
+            { question: "ما هي التقنية التي تسمح بحفظ وتخزين الملفات والبرامج على خوادم الإنترنت والوصول لها من أي مكان؟", options: ["الحوسبة السحابية (Cloud Computing)", "الشبكة المحلية LAN", "المعالجة المركزية", "القرص المرن"], answer: 0 },
+            { question: "ما هو الموقع العالمي الأشهر لرفع ومشاركة مقاطع الفيديو التعليمية والترفيهية؟", options: ["YouTube", "Wikipedia", "GitHub", "LinkedIn"], answer: 0 },
+            { question: "ما وظيفة زر الـ Refresh أو التحديث في المتصفح؟", options: ["إعادة تحميل الصفحة الحالية لتحديث البيانات", "مسح تاريخ التصفح", "إغلاق المتصفح", "فتح علامة تبويب جديدة"], answer: 0 },
+            { question: "ما هي الموسوعة الحرة الأكبر عبر الإنترنت للمعلومات العامة؟", options: ["Wikipedia", "Google", "Amazon", "Twitter"], answer: 0 },
+            { question: "ما الاختصار لشهادة الرخص الدولية لقيادة الحاسب الآلي الشائعة؟", options: ["ICDL / IC3", "CCNA", "MCSE", "CEH"], answer: 0 },
+            { question: "ما هو الرمز المستخدم في البريد الإلكتروني لفصل اسم المستخدم عن اسم الشركة المستضيفة؟", options: ["@", "#", "$", "&"], answer: 0 },
+            { question: "ما هو الجهاز المسؤول عن تحويل وإرسال إشارات الإنترنت من الشركة إلى أجهزة المنزل اللاسلكية؟", options: ["المودم / الراوتر (Router)", "المعالج", "الشاشة", "السيرفر المركزي"], answer: 0 },
+            { question: "ما هو الاختصار المستخدم لفتح علامة تبويب جديدة (New Tab) في المتصفحات؟", options: ["Ctrl + T", "Ctrl + N", "Ctrl + W", "Ctrl + H"], answer: 0 },
+            { question: "ما هو الاختصار المستخدم لإغلاق النافذة المفتوحة حالياً بالكامل؟", options: ["Alt + F4", "Ctrl + W", "Ctrl + Q", "كل ما سبق صحيح"], answer: 3 },
+            { question: "أي مما يلي يعتبر امتداداً للملفات التنفيذية والبرامج في بيئة الويندوز؟", options: [".exe", ".apk", ".msi", "إما .exe أو .msi"], answer: 3 },
+            { question: "ما هو الجزء المادي المرئي والملموس في الحاسوب يُطلق عليه اسم؟", options: ["Hardware (العتاد المادي)", "Software (البرمجيات)", "Cloud", "Operating System"], answer: 0 },
+            { question: "ما هو الجزء البرمجي غير الملموس الذي يوجه المكونات المادية للعمل؟", options: ["Software (البرمجيات)", "Hardware", "Cables", "Power Supply"], answer: 0 }
+        ]
+    };
+
+    let playerName = "";
+    let currentCategory = "";
+    let currentQuestions = [];
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    // ألعاب الذكاء والتحدي
+    let hanoiTowers = { 1: [5, 4, 3, 2, 1], 2: [], 3: [] };
+    let selectedTowerId = null;
+    let hanoiMoves = 0;
+
+    const memoryIcons = ['🚀', '🚀', '🎨', '🎨', '🧠', '🧠', '💻', '💻', '🧮', '🧮', '📖', '📖', '⭐', '⭐', '💎', '💎'];
+    let flippedCards = [];
+    let matchedPairs = 0;
+    let memoryFlipsCount = 0;
+    let isMemoryLock = false;
+
+    let gamePattern = [];
+    let userPattern = [];
+    let patternLevel = 1;
+    let isPatternPlayable = false;
+
+    let reactionState = "idle";
+    let reactionTimeout = null;
+    let reactionStartTime = 0;
+
+    function registerPlayer() {
+        const nameInput = document.getElementById("player-name-input").value.trim();
+        if (nameInput === "") {
+            alert("من فضلك أدخل اسم الطالب أولاً!");
+            return;
+        }
+        playerName = nameInput;
+        document.getElementById("player-name-display").innerText = playerName;
+        document.getElementById("welcome-area").style.display = "none";
+        document.getElementById("menu-area").style.display = "block";
+        document.getElementById("score-box").style.display = "block";
+    }
+
+    function openIqMenu() {
+        document.getElementById("menu-area").style.display = "none";
+        document.getElementById("iq-menu-area").style.display = "block";
+    }
+
+    function backToIqMenu() {
+        if(reactionTimeout) clearTimeout(reactionTimeout);
+        reactionState = "idle";
+        document.getElementById("hanoi-area").style.display = "none";
+        document.getElementById("memory-area").style.display = "none";
+        document.getElementById("pattern-area").style.display = "none";
+        document.getElementById("reaction-area").style.display = "none";
+        document.getElementById("iq-menu-area").style.display = "block";
+    }
+
+    function goHome() {
+        document.getElementById("game-area").style.display = "none";
+        document.getElementById("iq-menu-area").style.display = "none";
+        document.getElementById("menu-area").style.display = "block";
+    }
+
+    function startCategory(categoryKey, categoryName) {
+        currentCategory = categoryKey;
+        currentQuestions = [...questionsBank[categoryKey]].sort(() => Math.random() - 0.5);
+        currentQuestionIndex = 0;
+        document.getElementById("category-display").innerText = categoryName;
+        document.getElementById("menu-area").style.display = "none";
+        document.getElementById("game-area").style.display = "block";
+        showQuestion();
+    }
+
+    function showQuestion() {
+        const questionData = currentQuestions[currentQuestionIndex];
+        document.getElementById("counter-display").innerText = `${currentQuestionIndex + 1} / ${currentQuestions.length}`;
+        document.getElementById("question-display").innerText = questionData.question;
+        const optionsContainer = document.getElementById("options-container");
+        optionsContainer.innerHTML = "";
+        document.getElementById("next-button").style.display = "none";
+
+        questionData.options.forEach((option, index) => {
+            const button = document.createElement("button");
+            button.className = "btn";
+            button.innerText = option;
+            button.onclick = () => checkAnswer(index, button);
+            optionsContainer.appendChild(button);
+        });
+    }
+
+    function checkAnswer(selectedIndex, selectedButton) {
+        const questionData = currentQuestions[currentQuestionIndex];
+        const allButtons = document.querySelectorAll("#options-container .btn");
+        allButtons.forEach(btn => btn.disabled = true);
+
+        if (selectedIndex === questionData.answer) {
+            selectedButton.style.background = "#c8e6c9";
+            selectedButton.style.borderColor = "#4caf50";
+            score += 10;
+            document.getElementById("score").innerText = score;
+        } else {
+            selectedButton.style.background = "#ffcdd2";
+            selectedButton.style.borderColor = "#f44336";
+            allButtons[questionData.answer].style.background = "#c8e6c9";
+            allButtons[questionData.answer].style.borderColor = "#4caf50";
+        }
+        document.getElementById("next-button").style.display = "block";
+    }
+
+    function nextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < currentQuestions.length) {
+            showQuestion();
+        } else {
+            alert(`يا لك من بطل مذهل يا ${playerName}! لقد أتممت جميع الأسئلة بنجاح. مجموع نقاطك: ${score}`);
+            goHome();
+        }
+    }
+
+    /* ألعاب الذكاء والتحدي الذهني */
+    function startHanoiGame() {
+        document.getElementById("iq-menu-area").style.display = "none";
+        document.getElementById("hanoi-area").style.display = "block";
+        initHanoi();
+    }
+
+    function initHanoi() {
+        hanoiTowers = { 1: [5, 4, 3, 2, 1], 2: [], 3: [] };
+        selectedTowerId = null;
+        hanoiMoves = 0;
+        document.getElementById("move-count").innerText = hanoiMoves;
+        document.getElementById("hanoi-msg").innerText = "اضغط على العمود الأول (اليمين) لرفع القرص.";
+        document.querySelectorAll('.tower').forEach(t => t.classList.remove('selected-tower'));
+        renderHanoi();
+    }
+
+    function renderHanoi() {
+        for (let i = 1; i <= 3; i++) {
+            const towerDiv = document.getElementById(`tower${i}`);
+            towerDiv.innerHTML = "";
+            hanoiTowers[i].forEach(diskSize => {
+                const diskDiv = document.createElement("div");
+                diskDiv.className = `disk disk-${diskSize}`;
+                diskDiv.innerText = diskSize;
+                towerDiv.appendChild(diskDiv);
+            });
+        }
+    }
+
+    function selectTower(towerId) {
+        const msgElement = document.getElementById("hanoi-msg");
+        if (selectedTowerId === null) {
+            if (hanoiTowers[towerId].length === 0) {
+                msgElement.innerText = "العمود فارغ! اختر عموداً به أقراص.";
+                return;
+            }
+            selectedTowerId = towerId;
+            document.getElementById(`tower${towerId}`).classList.add('selected-tower');
+            msgElement.innerText = `تم الاختيار. الآن اضغط على العمود الهدف لنقله.`;
+        } else {
+            const fromTower = hanoiTowers[selectedTowerId];
+            const toTower = hanoiTowers[towerId];
+            document.getElementById(`tower${selectedTowerId}`).classList.remove('selected-tower');
+
+            if (selectedTowerId === towerId) {
+                selectedTowerId = null;
+                msgElement.innerText = "تم إلغاء التحديد.";
+                return;
+            }
+
+            const diskToMove = fromTower[fromTower.length - 1];
+            const topDiskOnToTower = toTower[toTower.length - 1];
+
+            if (topDiskOnToTower && diskToMove > topDiskOnToTower) {
+                msgElement.innerText = "❌ خطأ! لا يمكنك وضع قرص كبير فوق أصغر منه.";
+                selectedTowerId = null;
+                return;
+            }
+
+            toTower.push(fromTower.pop());
+            hanoiMoves++;
+            document.getElementById("move-count").innerText = hanoiMoves;
+            selectedTowerId = null;
+            renderHanoi();
+
+            if (hanoiTowers[3].length === 5) {
+                msgElement.innerText = `🎉 مبروك يا ذكي! قمت بحل التحدي في ${hanoiMoves} حركات!`;
+                score += 50; 
+                document.getElementById("score").innerText = score;
+            }
+        }
+    }
+
+    function startMemoryGame() {
+        document.getElementById("iq-menu-area").style.display = "none";
+        document.getElementById("memory-area").style.display = "block";
+        initMemoryGame();
+    }
+
+    function initMemoryGame() {
+        matchedPairs = 0; memoryFlipsCount = 0; flippedCards = []; isMemoryLock = false;
+        document.getElementById("memory-flips").innerText = memoryFlipsCount;
+        const shuffledIcons = [...memoryIcons].sort(() => Math.random() - 0.5);
+        const grid = document.getElementById("memory-grid");
+        grid.innerHTML = "";
+        shuffledIcons.forEach((icon, index) => {
+            const card = document.createElement("div");
+            card.className = "memory-card";
+            card.dataset.icon = icon;
+            card.innerText = "?";
+            card.onclick = () => flipMemoryCard(card);
+            grid.appendChild(card);
+        });
+    }
+
+    function flipMemoryCard(card) {
+        if (isMemoryLock || card.classList.contains("flipped") || card.classList.contains("matched")) return;
+        card.classList.add("flipped");
+        card.innerText = card.dataset.icon;
+        flippedCards.push(card);
+        if (flippedCards.length === 2) {
+            memoryFlipsCount++;
+            document.getElementById("memory-flips").innerText = memoryFlipsCount;
+            isMemoryLock = true;
+            const [c1, c2] = flippedCards;
+            if (c1.dataset.icon === c2.dataset.icon) {
+                c1.classList.add("matched"); c2.classList.add("matched");
+                matchedPairs++; flippedCards = []; isMemoryLock = false;
+                if (matchedPairs === memoryIcons.length / 2) {
+                    score += 40; document.getElementById("score").innerText = score;
+                    setTimeout(() => {
+                        alert("رائع! كسبت 40 نقطة لتطابق الذاكرة بالكامل!");
+                    }, 300);
+                }
+            } else {
+                setTimeout(() => {
+                    c1.classList.remove("flipped"); c2.classList.remove("flipped");
+                    c1.innerText = "?"; c2.innerText = "?";
+                    flippedCards = []; isMemoryLock = false;
+                }, 1000);
+            }
+        }
+    }
+
+    function startPatternGame() {
+        document.getElementById("iq-menu-area").style.display = "none";
+        document.getElementById("pattern-area").style.display = "block";
+        patternLevel = 1; gamePattern = []; resetPatternRound();
+    }
+
+    function resetPatternRound() {
+        userPattern = []; isPatternPlayable = false;
+        document.getElementById("pattern-level").innerText = patternLevel;
+        document.getElementById("start-pattern-btn").style.display = "inline-block";
+        document.getElementById("start-pattern-btn").innerText = `ابدأ المستوى ${patternLevel} 🎬`;
+    }
+
+    function startPatternSequence() {
+        document.getElementById("start-pattern-btn").style.display = "none";
+        gamePattern.push(Math.floor(Math.random() * 4));
+        let i = 0;
+        const interval = setInterval(() => {
+            const tile = document.getElementById(`tile-${gamePattern[i]}`);
+            tile.classList.add("tile-active");
+            setTimeout(() => tile.classList.remove("tile-active"), 300);
+            i++;
+            if (i >= gamePattern.length) {
+                clearInterval(interval);
+                setTimeout(() => isPatternPlayable = true, 400);
+            }
+        }, 600);
+    }
+
+    function handleTileClick(idx) {
+        if (!isPatternPlayable) return;
+        const tile = document.getElementById(`tile-${idx}`);
+        tile.classList.add("tile-active");
+        setTimeout(() => tile.classList.remove("tile-active"), 200);
+        userPattern.push(idx);
+        const cur = userPattern.length - 1;
+        if (userPattern[cur] !== gamePattern[cur]) {
+            alert(`ترتيب خاطئ! حصلت على ${patternLevel * 5} نقاط.`);
+            score += patternLevel * 5; document.getElementById("score").innerText = score;
+            backToIqMenu(); return;
+        }
+        if (userPattern.length === gamePattern.length) {
+            isPatternPlayable = false;
+            if (patternLevel === 5) {
+                alert("عبقري! أكملت كل مستويات النمط بنجاح (+50 نقطة)!");
+                score += 50; document.getElementById("score").innerText = score;
+                backToIqMenu();
+            } else {
+                patternLevel++; setTimeout(resetPatternRound, 500);
+            }
+        }
+    }
+
+    function startReactionGame() {
+        document.getElementById("iq-menu-area").style.display = "none";
+        document.getElementById("reaction-area").style.display = "block";
+        reactionState = "idle";
+        const clk = document.getElementById("reaction-clicker");
+        clk.style.backgroundColor = "#2980b9"; clk.innerText = "اضغط هنا للبدء 🎯";
+        document.getElementById("reaction-result").innerText = "";
+    }
+
+    function handleReactionClick() {
+        const clk = document.getElementById("reaction-clicker");
+        const res = document.getElementById("reaction-result");
+        if (reactionState === "idle") {
+            reactionState = "waiting";
+            clk.style.backgroundColor = "#e74c3c"; clk.innerText = "انتظر اللون الأخضر... 🔴";
+            res.innerText = "";
+            const rTime = Math.floor(Math.random() * 3000) + 2000;
+            reactionTimeout = setTimeout(() => {
+                reactionState = "ready"; clk.style.backgroundColor = "#27ae60";
+                clk.innerText = "اضغط الآن!!! ⚡⚡"; reactionStartTime = new Date().getTime();
+            }, rTime);
+        } else if (reactionState === "waiting") {
+            clearTimeout(reactionTimeout); reactionState = "idle";
+            clk.style.backgroundColor = "#7f8c8d"; clk.innerText = "تسرعت! اضغط لإعادة المحاولة 🔄";
+            res.innerText = "❌ لا تغش! انتظر اللون الأخضر.";
+        } else if (reactionState === "ready") {
+            const diff = new Date().getTime() - reactionStartTime;
+            reactionState = "idle"; clk.style.backgroundColor = "#2980b9";
+            clk.innerText = "اضغط لبدء تحدٍ جديد 🔄";
+            let pts = diff < 250 ? 30 : (diff < 400 ? 15 : 5);
+            score += pts; document.getElementById("score").innerText = score;
+            res.innerText = `⏱️ زمن الاستجابة: ${diff} ملي ثانية. (+${pts} نقطة)`;
+        }
+    }
+</script>
+</body>
+</html>
